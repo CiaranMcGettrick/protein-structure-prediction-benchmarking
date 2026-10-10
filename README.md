@@ -6,13 +6,13 @@ The full study includes **ESMFold, OmegaFold, Boltz-2 and AlphaFold3**, but this
 
 ## Proteins used
 
-The original dataset contained **60 proteins**, split into three groups:
+The original dataset contained 60 proteins, split into three groups:
 
 - 20 well-characterised proteins used as structural benchmarks
 - 20 cancer-associated proteins
 - 20 cancer-derived fusion proteins
 
-The structural accuracy work in this repository focuses on the **40 non-fusion proteins**.
+The structural accuracy work in this repository focuses on the 40 non-fusion proteins.
 
 The `reference_data` folder contains the FASTA file for these 40 proteins, the experimental reference structures, and CSV files showing how the references were selected and validated.
 
@@ -48,14 +48,14 @@ The `frozen_experimental_reference_manifest_40.csv` file records the reference u
 
 ### 3. Measuring structural accuracy
 
-The scripts in `structural_accuracy` use **US-align** to compare predicted and experimental structures.
+The scripts in `structural_accuracy` use US-align to compare predicted and experimental structures.
 
 The main measurements are:
 
-- **TM-score**, including scores normalised by the predicted and reference structures
-- **RMSD**
-- **Aligned length**
-- **Sequence identity** across the aligned region
+- TM-score, including scores normalised by the predicted and reference structures
+- RMSD
+- Aligned length
+- Sequence identity across the aligned region
 
 The scripts use the reference manifest to select the appropriate residues. For overall whole-protein accuracy, it's important to distinguish near-full-length references from partial or domain-only references.
 
@@ -63,9 +63,9 @@ The scripts use the reference manifest to select the appropriate residues. For o
 
 The three prediction tools were not measured in exactly the same way:
 
-- **ESMFold:** Python's `time` and `psutil` were used to record inference time, CPU time and memory. The RAM measurement is taken after prediction rather than being a peak RAM measurement.
-- **OmegaFold:** GNU `time -v` was used to collect CPU time and peak resident memory during the command.
-- **Boltz-2:** GNU `time -v` was also used. The original runs used the MSA server, 16 preprocessing threads and a random seed of 42.
+- ESMFold: Python's `time` and `psutil` were used to record inference time, CPU time and memory. The RAM measurement is taken after prediction rather than being a peak RAM measurement.
+- OmegaFold: GNU `time -v` was used to collect CPU time and peak resident memory during the command.
+- Boltz-2: GNU `time -v` was also used. The original runs used the MSA server, 16 preprocessing threads and a random seed of 42.
 
 CPU time was calculated from user and system CPU time. Since the tools have slightly different timing and memory measurements, this needs to be considered when comparing their performance.
 
@@ -75,18 +75,18 @@ Calmodulin was looked at separately because it can adopt different conformations
 
 I compared the predicted calmodulin structures against two experimental references:
 
-- **1CFD:** calcium-free (apo) calmodulin, chain A
-- **1CLL:** calcium-bound calmodulin, chain A
+- 1CFD: calcium-free (apo) calmodulin, chain A
+- 1CLL: calcium-bound calmodulin, chain A
 
 Both references had 100% sequence identity across the aligned regions, with target coverage of about 99.3% and 96.6%, respectively.
 
 The `calmodulin_analysis` folder contains both structures, their validation files, the US-align scripts and the results for ESMFold, OmegaFold and Boltz-2.
 
-The main 40-protein reference manifest still contains the earlier **9MXD** calmodulin reference. The two updated comparisons haven't yet been incorporated into the main summary tables. When that is done, calmodulin should still count as **one protein**, even though it has two reference comparisons.
+The main 40-protein reference manifest still contains the earlier 9MXD calmodulin reference. The two updated comparisons haven't yet been incorporated into the main summary tables. When that is done, calmodulin should still count as one protein, even though it has two reference comparisons.
 
 ## Software and running the scripts
 
-Most of the work was carried out on the **Lugh HPC system** at the University of Galway, using Python 3.11.7 through the `Anaconda3/2024.02-1` module.
+Most of the work was carried out on the Lugh HPC system at the University of Galway, using Python 3.11.7 through the `Anaconda3/2024.02-1` module.
 
 Software used across the project includes Python packages such as Biopython, NumPy, psutil, PyTorch, ESMFold and XlsxWriter, as well as OmegaFold, Boltz-2, US-align, GNU `time` and SLURM.
 
