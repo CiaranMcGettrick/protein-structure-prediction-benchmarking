@@ -1,6 +1,6 @@
 # Protein Structure Prediction Benchmarking
 
-This repository contains the scripts and data I used for a protein structure prediction benchmarking project at the University of Galway. The project compares different AI-based structure prediction tools, looking at both how accurate their predictions are and the computational resources they need.
+This repository contains the scripts and data I  have used for a protein structure prediction benchmarking project at the University of Galway. The project compares different AI-based structure prediction tools, looking at both how accurate their predictions are and the computational resources they need.
 
 The full study includes **ESMFold, OmegaFold, Boltz-2 and AlphaFold3**, but this repository mainly covers my work with the first three tools. The AlphaFold3 and fusion protein analyses are being handled separately as part of the wider project.
 
@@ -36,11 +36,11 @@ The original prediction scripts were run using a 60-protein FASTA file called `b
 
 ESMFold, OmegaFold and Boltz-2 were used to predict structures from the protein sequences. The Python scripts are in `prediction_scripts`, along with the SLURM submission scripts used on Lugh.
 
-For each prediction, I collected confidence scores where available, along with measurements such as runtime, CPU time and memory usage.
+For each prediction I collected confidence scores where available, along with measurements such as runtime, CPU time and memory usage.
 
 ### 2. Checking the experimental references
 
-To assess accuracy, the predicted structures needed to be compared against experimentally determined structures.
+To assess accuracy the predicted structures needed to be compared against experimentally determined structures.
 
 I used reference retrieval and sequence-validation scripts to check that the experimental structures matched the intended proteins and chains. Some references covered nearly the full protein, while others only covered a particular domain or region.
 
