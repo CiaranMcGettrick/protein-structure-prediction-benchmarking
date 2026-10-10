@@ -1,0 +1,7 @@
+protein_id,reference_pdb,conformation,prediction_tool,aligned_length,rmsd_angstrom,tm_score_prediction_normalized,tm_score_reference_normalized,status
+NP_008819.1_calmodulin_1,1CFD,apo,boltz2,104,3.42,0.55693,0.55693,SUCCESS
+NP_008819.1_calmodulin_1,1CFD,apo,esmfold,95,3.73,0.43602,0.43602,SUCCESS
+NP_008819.1_calmodulin_1,1CFD,apo,omegafold,116,4.77,0.44690,0.44500,SUCCESS
+NP_008819.1_calmodulin_1,1CLL,calcium_bound,boltz2,69,2.63,0.38079,0.38079,SUCCESS
+NP_008819.1_calmodulin_1,1CLL,calcium_bound,esmfold,144,1.92,0.87095,0.87095,SUCCESS
+NP_008819.1_calmodulin_1,1CLL,calcium_bound,omegafold,85,2.10,0.53324,0.53324,SUCCESS

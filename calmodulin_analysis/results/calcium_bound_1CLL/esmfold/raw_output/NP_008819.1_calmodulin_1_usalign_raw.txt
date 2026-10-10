@@ -1,0 +1,27 @@
+
+ ********************************************************************
+ * US-align (Version 20260527)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, L Freddolino, Y Zhang. (2026) Nat Protoc     *
+ *            C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: /data4/wheeler_erc/protein_folding/reference_data/calmodulin_recheck/1cll/esmfold_usalign/extracted_regions/NP_008819.1_calmodulin_1_esmfold_target_region.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: /data4/wheeler_erc/protein_folding/reference_data/calmodulin_recheck/1cll/esmfold_usalign/extracted_regions/NP_008819.1_calmodulin_1_experimental_region.pdb:A
+Length of Structure_1: 144 residues
+Length of Structure_2: 144 residues
+
+Aligned length= 144, RMSD=   1.92, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.87095 (normalized by length of Structure_1: L=144, d0=4.47)
+TM-score= 0.87095 (normalized by length of Structure_2: L=144, d0=4.47)
+(You should use TM-score normalized by length of the reference structure)
+
+(":" denotes residue pairs of d < 5.0 Angstrom, "." denotes other aligned residues)
+LTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGNGTIDFPEFLTMMARKMKDTDSEEEIREAFRVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTA
+..::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+LTEEQIAEFKEAFSLFDKDGDGTITTKELGTVMRSLGQNPTEAELQDMINEVDADGNGTIDFPEFLTMMARKMKDTDSEEEIREAFRVFDKDGNGYISAAELRHVMTNLGEKLTDEEVDEMIREADIDGDGQVNYEEFVQMMTA
+
+#Total CPU time is  0.04 seconds
+
