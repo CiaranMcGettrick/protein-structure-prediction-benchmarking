@@ -97,16 +97,3 @@ The scripts are currently kept close to the versions used during the project. Th
 ```
 
 The reference manifest also contains paths to the original `pdb_structures` folders, whereas the experimental PDB and CIF files are stored directly in `reference_data` on GitHub. These paths will need to be adjusted before running the analysis from a fresh checkout.
-
-## What still needs to be finished?
-
-The main scripts and experimental reference files are here, but there are a few things left to do before the repository can be considered fully reproducible:
-
-- Add the original 60-protein FASTA and the relevant final result tables.
-- Update the hard-coded file paths and record the exact software versions.
-- Incorporate both updated calmodulin references into the final accuracy analysis.
-- Test the scripts again using the repository files.
-
-The full predicted structure outputs and most of the original results CSVs aren't currently included, although the separate calmodulin results are available.
-
-For now, the repository documents the methods and preserves the scripts and reference data used in the project. I'll update it as the remaining analysis and reproducibility checks are completed.
