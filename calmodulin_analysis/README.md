@@ -1,47 +1,41 @@
-# Calmodulin: two-conformation structural accuracy analysis
+# Calmodulin structural accuracy analysis
 
-This directory preserves the calmodulin-1 (`NP_008819.1`, 149 residues) comparisons
-against two experimentally determined conformations, as generated on the Lugh HPC system.
+I carried out an additional analysis of calmodulin-1 (`NP_008819.1`) using two experimental reference structures, as calmodulin can adopt different conformations depending on whether calcium is bound.
 
-## Experimental references
+The two structures used were:
 
-- **1CFD, chain A**: calcium-free (apo) calmodulin; 148 aligned residues,
-  100% sequence identity in aligned region, 99.33% target coverage.
-- **1CLL, chain A**: calcium-bound calmodulin; 144 aligned residues,
-  100% sequence identity in aligned region, 96.64% target coverage.
+- **1CFD, chain A:** Calcium-free (apo) calmodulin
+- **1CLL, chain A:** Calcium-bound calmodulin
 
-Both were marked `VALID_NEAR_FULL_LENGTH` and `SEQUENCE_VALIDATED` in the
-source manifests. The structures and manifests are preserved unchanged.
+Both structures were checked against the target sequence before carrying out the structural comparisons.
 
-## Contents
+| Reference | Aligned residues | Sequence identity | Target coverage |
+| --- | --- | --- | --- |
+| 1CFD | 148 | 100% | 99.33% |
+| 1CLL | 144 | 100% | 96.64% |
 
-- `references/`: original experimental PDB structures
-- `manifests/`: original per-reference sequence-validation manifests
-- `scripts/`: original Lugh US-align comparison scripts, by reference conformation
-- `results/`: original per-tool CSV results, US-align raw output, and extracted
-  predicted/experimental regions
-- `calmodulin_accuracy_summary.csv`: six comparisons (3 prediction tools × 2 references)
+Both references were classified as valid near-full-length structures.
 
-This package covers ESMFold, OmegaFold, and Boltz-2 only. AlphaFold3
-comparisons are not included in this repository subset.
+## Analysis
 
-## Important reproducibility notes
+I used US-align to compare the structures predicted by ESMFold, OmegaFold and Boltz-2 against each of the two experimental references.
 
-The scripts and source CSVs intentionally retain the absolute Lugh filesystem
-paths used during the original analyses, including the US-align executable,
-prediction output locations, and runtime library paths. These paths are not
-portable. To rerun elsewhere, update the paths and provide the original model
-predictions and a compatible US-align installation.
+This gave six comparisons in total: three prediction tools against two reference structures.
 
-The main 40-protein manifest currently references a different calmodulin
-structure (9MXD). Incorporating both 1CFD and 1CLL into the final aggregate
-40-protein statistics is a separate analysis decision and is NOT automatically
-performed by adding this directory.
+The results include TM-score, RMSD and aligned length. The individual outputs are kept in `results/`, while `calmodulin_accuracy_summary.csv` contains the six comparisons together.
 
-Calmodulin is **one target protein** with **two reference-conformation
-comparisons**. Do not treat these as two independent proteins in protein-level
-aggregate statistics. Decide and document a consistent aggregation or paired
-analysis rule before publishing final benchmark summaries.
+## Files
 
-The original results, scripts, and experimental PDB files are preserved as
-generated; the summary CSV and this README are added for navigation.
+- `references/` contains the experimental PDB files for 1CFD and 1CLL.
+- `manifests/` contains the sequence-validation information for each reference.
+- `scripts/` contains the US-align scripts used for both conformations.
+- `results/` contains the individual CSVs, raw US-align outputs and extracted structural regions.
+- `calmodulin_accuracy_summary.csv` contains the results from all six comparisons.
+
+## How this fits into the main analysis
+
+The comparisons using 1CFD and 1CLL are included in `../results/benchmark40_accuracy_two_calmodulin_references.csv`, alongside the structural accuracy results for the other proteins.
+
+Calmodulin has two structural comparisons per prediction tool but remains one of the 40 proteins in the dataset.
+
+The scripts and original output files still contain paths from the Lugh HPC system. These would need to be updated before rerunning the analysis on another system.
