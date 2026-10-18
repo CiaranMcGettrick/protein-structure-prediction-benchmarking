@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 
 from pathlib import Path
 
@@ -9,7 +10,7 @@ from Bio.PDB.Polypeptide import is_aa
 from Bio.SeqUtils import seq1
 
 
-BASE = Path("/data4/wheeler_erc/protein_folding")
+BASE = Path(os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding"))
 FASTA = BASE / "reference_data/benchmark_all_60.faa"
 VALIDATION = BASE / "reference_data/reference_sequence_validation.csv"
 

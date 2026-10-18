@@ -1,0 +1,39 @@
+protein,protein_id,category,reference_pdb,esmfold_tm,omegafold_tm,boltz2_tm,alphafold3_tm
+AKT1,NP_001369359.1,Cancer-associated,3O96,0.72908,0.72444,0.88895,0.85322
+BAX,NP_620116.1,Cancer-associated,5W60,0.90360,0.90253,0.88695,0.93384
+BCL2,NP_000624.2_BCL2,Cancer-associated,5JSN,0.95398,0.95054,0.90145,0.95847
+BCL2L1 BclXL,NP_612815.1_BCL2L1_BclXL,Cancer-associated,8FY0,0.97468,0.96362,0.92809,0.9706
+BRAF,NP_004324.2_BRAF,Cancer-associated,8VYS,0.74533,0.72180,0.72662,0.71256
+CDK4,NP_000066.1,Cancer-associated,3G33,0.87876,0.86390,0.91346,0.89375
+CDK6,NP_001138778.1,Cancer-associated,1BLX,0.84711,0.84655,0.87715,0.92481
+EGFR,NP_005219.2_EGFR,Cancer-associated,7SYD,0.80366,0.86187,0.67238,0.48748
+ERBB2 (HER2),NP_004439.2,Cancer-associated,6BGT,0.89427,0.94439,0.85514,0.96668
+ESR1,NP_000116.2_ESR1,Cancer-associated,2OCF,0.92315,0.98027,0.95474,0.98807
+HRAS,NP_005334.1,Cancer-associated,6Q21,0.95426,0.95484,0.91992,0.96142
+IDH1,NP_005887.2,Cancer-associated,6BKX,0.95540,0.94298,0.94314,0.94232
+KRAS,NP_004976.2_KRAS,Cancer-associated,7VVB,0.94835,0.94848,0.91584,0.95706
+MCL1,NP_068779.1,Cancer-associated,5JSB,0.96337,0.95780,0.91423,0.97704
+MET,NP_000236.2,Cancer-associated,7MO9,0.86927,0.69333,0.92913,0.88902
+NRAS,NP_002515.1,Cancer-associated,8TBI,0.96885,0.95979,0.94111,0.96439
+PIK3CA,NP_006209.2,Cancer-associated,4L23,0.93884,0.56443,0.93375,0.98786
+PTEN,NP_000305.3,Cancer-associated,7JUL,0.97271,0.96798,0.93355,0.98372
+RB1,NP_000312.2_RB1,Cancer-associated,4ELJ,0.88683,0.63052,0.92823,0.98767
+VHL,NP_000542.1,Cancer-associated,8BB3,0.95590,0.97446,0.94307,0.98231
+Albumin,NP_000468.1_albumin,Characterised benchmark,8RCO,0.94369,0.87797,0.83784,0.85473
+Beta 2 microglobulin,NP_004039.1_beta_2_microglobulin,Characterised benchmark,1K5N,0.96551,0.95385,0.95884,0.97754
+Calmodulin 1,NP_008819.1_calmodulin_1,Characterised benchmark,1CLL,0.87095,0.53324,0.38079,0.787
+Carbonic anhydrase 2,NP_000058.1_carbonic_anhydrase_2,Characterised benchmark,3K34,0.98539,0.98345,0.97930,0.99714
+Cytochrome c,NP_061820.1_cytochrome_c,Characterised benchmark,5TY3,0.98998,0.97733,0.96873,0.9948
+Growth hormone,NP_000506.2_growth_hormone,Characterised benchmark,1HWG,0.77599,0.87401,0.82962,0.99213
+Hemoglobin alpha,NP_000549.1_hemoglobin_alpha,Characterised benchmark,1BAB,0.99141,0.98464,0.96082,0.99502
+Hemoglobin beta,NP_000509.1_hemoglobin_beta,Characterised benchmark,1DXT,0.97475,0.96842,0.93968,0.97619
+Interleukin 8,NP_000575.1_interleukin_8,Characterised benchmark,6N2U,0.94401,0.93044,0.85102,0.85271
+Lactate dehydrogenase A,NP_005557.1_lactate_dehydrogenase_A,Characterised benchmark,5W8J,0.96610,0.96275,0.96967,0.99284
+Lysozyme C,NP_000230.1_lysozyme_C,Characterised benchmark,2NWD,0.98921,0.97794,0.95971,0.99502
+Myoglobin,NP_005359.1_myoglobin,Characterised benchmark,3RGK,0.98925,0.98189,0.95136,0.98618
+P53,NP_000537.3_p53,Characterised benchmark,9R2Q,0.94557,0.91790,0.92608,0.98644
+Ribonuclease pancreatic,NP_002924.1_ribonuclease_pancreatic,Characterised benchmark,2E0J,0.94128,0.93457,0.91710,0.93906
+Superoxide dismutase 1,NP_000445.1_superoxide_dismutase_1,Characterised benchmark,8CCX,0.99025,0.98594,0.96658,0.98877
+Thioredoxin,NP_003320.2_thioredoxin,Characterised benchmark,4OO4,0.98747,0.97449,0.97425,0.98283
+Transthyretin,NP_000362.1_transthyretin,Characterised benchmark,8C86,0.97044,0.95495,0.97237,0.99531
+Triosephosphate isomerase,NP_000356.1_triosephosphate_isomerase,Characterised benchmark,9FFC,0.97719,0.98009,0.94957,0.9841

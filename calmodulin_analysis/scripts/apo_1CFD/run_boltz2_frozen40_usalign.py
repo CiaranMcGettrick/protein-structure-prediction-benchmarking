@@ -9,7 +9,7 @@ from pathlib import Path
 from Bio.PDB import MMCIFParser, PDBIO, PDBParser, Select
 
 
-BASE = Path("/data4/wheeler_erc/protein_folding")
+BASE = Path(os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding"))
 
 MANIFEST = BASE / "reference_data/calmodulin_recheck/calmodulin_1cfd_manifest.csv"
 BOLTZ_STATS = BASE / "results/all60_boltz2_cpu/all60_boltz2_cpu_stats.csv"
@@ -20,7 +20,7 @@ EXTRACTED_DIR = WORK_DIR / "extracted_regions"
 RAW_DIR = WORK_DIR / "raw_output"
 OUTPUT_CSV = WORK_DIR / "boltz2_cpu_frozen40_usalign_results.csv"
 
-LIBSTDCXX = "/opt/ohpc/pub/apps/gcc/10.3.1/lib64/libstdc++.so.6"
+LIBSTDCXX = os.environ.get("USALIGN_LD_PRELOAD", "/opt/ohpc/pub/apps/gcc/10.3.1/lib64/libstdc++.so.6")
 
 
 class ResidueRangeSelect(Select):

@@ -1,11 +1,14 @@
+import os
 from Bio import SeqIO
 from pathlib import Path
 
+BASE_DIR = os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding")
+
 fasta_file = Path(
-    "/data4/wheeler_erc/protein_folding/reference_data/benchmark_all_60.faa"
+    BASE_DIR + "/reference_data/benchmark_all_60.faa"
 )
 output_dir = Path(
-    "/data4/wheeler_erc/protein_folding/boltz_inputs"
+    BASE_DIR + "/boltz_inputs"
 )
 
 output_dir.mkdir(parents=True, exist_ok=True)

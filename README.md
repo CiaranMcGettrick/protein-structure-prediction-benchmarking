@@ -1,8 +1,8 @@
 # Protein Structure Prediction Benchmarking
 
-This repository contains the scripts and results from my protein structure prediction benchmarking project at the University of Galway.
+This repository contains the scripts and results from my protein structure prediction benchmarking project at the University of Galway, for the paper *Benchmarking of protein-folding models on known vs. chimeric proteins* (Mc Gettrick and Wheeler, in preparation).
 
-The project compares ESMFold, OmegaFold, Boltz-2 and AlphaFold3, with a focus on structural accuracy, prediction confidence and computational resource usage. My work has mainly involved running ESMFold, OmegaFold and Boltz-2, collecting their results and comparing the predicted structures against experimental references.
+The project compares ESMFold, OmegaFold, Boltz-2 and AlphaFold3, with a focus on structural accuracy, prediction confidence and computational resource usage. I ran ESMFold, OmegaFold and Boltz-2, collected their results and compared the predicted structures against experimental references. AlphaFold3 was run by Gregory Wheeler.
 
 ## Dataset
 
@@ -12,11 +12,9 @@ The full project uses 60 human protein sequences, divided into three groups:
 - 20 cancer-associated proteins
 - 20 cancer-derived fusion proteins
 
-The work included in this repository focuses on the **40 non-fusion proteins**. The fusion proteins and AlphaFold3 analyses are being handled separately.
+The accuracy and confidence analyses in this repository cover the 40 non-fusion proteins. The fusion-protein analysis will be added later.
 
-The FASTA file for these 40 proteins is in `reference_data/benchmark_nonfusion_40.faa`.
-
-The original prediction scripts were run using a 60-protein FASTA file (`benchmark_all_60.faa`), which is not currently included here. This is why some of the original script and output filenames still refer to 60 proteins.
+All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file the prediction scripts read. The 40 non-fusion proteins are also in `reference_data/benchmark_nonfusion_40.faa`. The predicted structures from ESMFold, OmegaFold and Boltz-2 for all 60 proteins are in `predicted_structures`.
 
 ## Repository contents
 
@@ -24,75 +22,85 @@ The original prediction scripts were run using a 60-protein FASTA file (`benchma
 | --- | --- |
 | `input_preparation` | Script for generating Boltz-2 YAML inputs |
 | `prediction_scripts` | Python prediction scripts and SLURM submission scripts |
-| `reference_data` | Protein FASTA file, experimental structures and reference-validation CSVs |
-| `reference_validation` | Scripts used to retrieve and validate experimental references |
+| `predicted_structures` | ESMFold, OmegaFold and Boltz-2 models for all 60 proteins |
+| `reference_data` | Protein FASTA file, experimental structures, reference manifests and Supplementary Table S1 |
+| `reference_validation` | Scripts used to retrieve, validate and replace experimental references |
 | `structural_accuracy` | US-align scripts for comparing predicted and experimental structures |
 | `results_analysis` | Scripts used to combine and organise results |
-| `results` | Resource measurements and structural accuracy results for the 40 proteins |
-| `calmodulin_analysis` | Additional comparisons using two experimental calmodulin conformations |
+| `results` | Accuracy, confidence and resource results, and the table used for the statistics |
+| `calmodulin_analysis` | Comparisons against calcium-free and calcium-bound calmodulin |
 
 ## Structure prediction and resource measurements
 
-I ran ESMFold, OmegaFold and Boltz-2 on the Lugh HPC system. The prediction scripts save the predicted structures and record confidence scores and resource measurements where available.
+I ran ESMFold, OmegaFold and Boltz-2 on CPU on the Lugh HPC system, using the SLURM scripts in `prediction_scripts`. Each protein was predicted on its own as a single chain.
+
+- **ESMFold:** fair-esm 2.0.0, model `esmfold_v1`, chunk size 64. 32 CPU cores and 160 GB RAM.
+- **OmegaFold:** installed from the GitHub repository (commit 313c873, December 2022), default settings. 16 CPU cores and 128 GB RAM.
+- **Boltz-2:** version 2.2.1, using the ColabFold MSA server, 16 preprocessing threads and a random seed of 42. 16 CPU cores and 96 GB RAM.
+- **AlphaFold3:** run by Gregory Wheeler on a GPU (NVIDIA A100), random seed 42. Version and template settings: to be added.
 
 The resource measurements include runtime, CPU time and memory usage. There are some differences in how these were collected:
 
 - **ESMFold:** Inference time and CPU time were recorded in Python using `time` and `psutil`. The RAM value is a measurement taken after prediction, rather than peak memory usage.
-- **OmegaFold:** GNU `time -v` was used to record CPU time and maximum resident memory.
-- **Boltz-2:** GNU `time -v` was also used. The original CPU runs used the MSA server, 16 preprocessing threads and a random seed of 42.
+- **OmegaFold and Boltz-2:** GNU `time -v` was used to record CPU time and maximum resident memory.
 
-These differences need to be taken into account when comparing resource usage between tools.
+ESMFold also had 32 cores while the other two had 16, so CPU time is a fairer comparison than wall-clock time. AlphaFold3 ran on different hardware and isn't included in the resource comparison.
 
-The resource CSVs in `results/original_results/` contain the measurements for my 40 proteins.
+The resource CSVs are in `results/original_results/`.
 
 ## Experimental reference structures
 
 To measure structural accuracy, I needed experimental structures corresponding to the protein sequences.
 
-I initially retrieved candidate structures and then checked their sequences against the intended proteins. This was important because some structures contained different protein chains, while others represented only part of the full-length protein.
+I retrieved the top-ranked structure for each protein from the PDBe Best Structures service and then checked its sequence against the intended protein. A chain was accepted if it had at least 95% sequence identity to the target and at least 95% of the chain aligned to it. This was important because some structures contained the wrong protein chain (haemoglobin beta, p53, KRAS and BCL-xL had to be corrected), while others represented only part of the full-length protein.
 
-The reference-validation scripts and CSVs are in `reference_validation` and `reference_data`.
+References covering at least 90% of the target sequence were classed as near-full-length, and those covering 20–90% as partial or domain references. Insulin and polyubiquitin-C were excluded from the accuracy comparisons because their only structures covered less than 20% of the sequence. Both were kept in the resource measurements.
 
-The file `frozen_experimental_reference_manifest_40.csv` records the selected structures, chains, residue ranges, sequence coverage and reference classifications.
+### Reference criteria
 
-References were divided into near-full-length structures and partial or domain structures. Insulin and polyubiquitin-C were excluded from the reference-based accuracy comparisons because the available experimental structures did not adequately represent the full target sequences. Both proteins were retained in the resource measurements.
+Reference structures also had to be X-ray or cryo-EM at 4 Å or better, and not a complex where a partner holds the protein in a non-native shape. Point mutations were allowed. Five structures from the initial search didn't meet these criteria and were replaced with the next structure in the PDBe ranking that did, using `reference_validation/replace_references.py`. The replacement was based only on the method, resolution and binding state of each structure, not on how well the tools predicted it.
+
+| Protein | Initial structure | Reason | Replacement |
+| --- | --- | --- | --- |
+| β2-microglobulin | 2XKS | NMR | 1K5N |
+| MCL1 | 2KBW | NMR | 5JSB |
+| BAX | 1F16 | NMR | 5W60 |
+| CDK4 | 5FWM | Cryo-EM at 8 Å, bound to the HSP90–CDC37 chaperone | 3G33 |
+| MET | 7MO7 | Cryo-EM at 4.8 Å | 7MO9 |
+
+Every structure the script looked at, and why it was accepted or rejected, is in `results/reference_update_2026_10/candidate_review.csv`. The initial structures are in `reference_data/superseded_references/` and the results against them are in `results/original_results/`.
+
+### Calmodulin
+
+Calmodulin's top-ranked structure, 9MXD, is calmodulin bound to a myosin light-chain kinase peptide. Calmodulin changes shape a lot depending on whether it is calcium-free, calcium-bound or bound to a peptide, so I compared the predictions against calcium-bound (1CLL) and calcium-free (1CFD) structures instead. 1CLL is used in the main analysis, and the comparison between the two is in `calmodulin_analysis`.
+
+The final references are listed in `reference_data/final_reference_manifest_40.csv`. `reference_data/supplementary_table_S1_references.csv` gives the method, resolution, engineered mutations and bound partners for each one.
 
 ## Structural accuracy
 
-I used US-align to compare the predicted structures against their experimental references.
+I used US-align (version 20260527) with default settings to compare the predicted structures against their experimental references. Before each comparison, the predicted model and the reference chain were both trimmed to the same residue range, so for partial references only the experimentally resolved region is scored.
 
 The main measurements were:
 
-- TM-score, normalised by both the predicted and reference structures
+- TM-score, normalised by the reference structure
 - RMSD
 - Aligned length
 - Sequence identity across the aligned region
 
-The comparison scripts are in `structural_accuracy`, with their original outputs in `results/original_results/`.
+The comparison scripts are in `structural_accuracy`. The final TM-scores for all 38 proteins and four tools are in `results/final_accuracy_38.csv`.
 
-The original accuracy files contain 38 successful comparisons per tool.
+## Statistics
 
-### Calmodulin
-
-I also compared the predicted calmodulin structures against two different experimental conformations:
-
-- **1CFD:** Calcium-free calmodulin
-- **1CLL:** Calcium-bound calmodulin
-
-The `calmodulin_analysis` folder contains the experimental structures, validation files, scripts and individual results for both conformations. The combined results are available in `results/benchmark40_accuracy_two_calmodulin_references.csv`.
-
-This gives 39 structural comparisons per tool across 38 proteins with suitable experimental references. Calmodulin contributes two comparisons but remains one protein when calculating protein-level statistics.
+The statistics and figures were done in GraphPad Prism 11.1.0, using the table in `results/statistics/frozen40_stats_final.xlsx`. TM-scores were compared between tools with Friedman tests and Dunn's multiple comparisons. The difference between TM-score and pTM was compared with a two-way repeated-measures ANOVA, followed by Tukey's and Šídák's multiple comparisons.
 
 ## Running the scripts
 
-Most of the scripts were developed and run on Lugh using Python 3.11.7 and the `Anaconda3/2024.02-1` module.
+Most of the scripts were run on Lugh using Python 3.11.7 and the `Anaconda3/2024.02-1` module, with Biopython 1.84. ESMFold needed a modified OpenFold install (C++17 flag in `setup.py`), and DeepSpeed was removed from its environment because it caused Triton errors on the cluster.
 
-The project uses software including Biopython, NumPy, PyTorch, psutil, ESMFold, OmegaFold, Boltz-2, US-align, SLURM and GNU `time`.
+The scripts use the Lugh working directory (`/data4/wheeler_erc/protein_folding/`) by default. To run them somewhere else, set the `PROTEIN_FOLDING_BASE` environment variable to your own folder with the same layout. The `#SBATCH --output` lines in the SLURM scripts still point to Lugh and would need changing.
 
-The scripts have been kept close to the versions used for the original analyses, so several contain paths specific to my Lugh working directory:
+The scripts have only been run on Lugh, not from a fresh copy of this repository.
 
-`/data4/wheeler_erc/protein_folding/`
+## Licence
 
-The experimental structures have also been reorganised for this repository, so their GitHub locations differ from some of the paths stored in the original reference manifest.
-
-The scripts have not yet been tested from a fresh clone of this repository. Their paths, software environments and input locations would need to be checked before rerunning them elsewhere.
+The code is released under the MIT licence. Experimental structures come from the Protein Data Bank.

@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 from Bio import SeqIO
 
-base = Path("/data4/wheeler_erc/protein_folding")
+base = Path(os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding"))
 fasta_file = base / "reference_data/benchmark_all_60.faa"
 input_dir = base / "boltz_inputs"
 out_dir = base / "results/all60_boltz2_cpu"

@@ -5,8 +5,10 @@ import re
 import subprocess
 from Bio import SeqIO
 
-fasta_file = "/data4/wheeler_erc/protein_folding/reference_data/benchmark_all_60.faa"
-out_dir = "/data4/wheeler_erc/protein_folding/results/all60_omegafold"
+BASE_DIR = os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding")
+
+fasta_file = BASE_DIR + "/reference_data/benchmark_all_60.faa"
+out_dir = BASE_DIR + "/results/all60_omegafold"
 csv_file = out_dir + "/all60_omegafold_stats.csv"
 
 os.makedirs(out_dir, exist_ok=True)
@@ -118,7 +120,7 @@ for record in SeqIO.parse(fasta_file, "fasta"):
 
     try:
         command = [
-            "/data4/wheeler_erc/protein_folding/conda_envs/omegafold/bin/time",
+            BASE_DIR + "/conda_envs/omegafold/bin/time",
             "-v",
             "-o",
             time_file,

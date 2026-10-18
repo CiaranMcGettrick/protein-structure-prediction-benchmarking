@@ -11,7 +11,7 @@ from Bio.PDB.Polypeptide import is_aa
 from Bio.SeqUtils import seq1
 
 
-BASE = Path("/data4/wheeler_erc/protein_folding")
+BASE = Path(os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding"))
 
 FASTA_FILE = BASE / "reference_data/benchmark_all_60.faa"
 MANIFEST_FILE = BASE / "reference_data/provisional_usalign_reference_manifest_40.csv"

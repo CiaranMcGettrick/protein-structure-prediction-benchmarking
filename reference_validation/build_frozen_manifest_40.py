@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
+import os
 
 import csv
 from pathlib import Path
 
 
-BASE = Path("/data4/wheeler_erc/protein_folding")
+BASE = Path(os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding"))
 REFERENCE_DIR = BASE / "reference_data"
 
 VALIDATION_FILE = (

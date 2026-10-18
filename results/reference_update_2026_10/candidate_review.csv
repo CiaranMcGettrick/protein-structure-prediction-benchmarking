@@ -1,0 +1,76 @@
+protein_id,uniprot_id,old_reference,pdbe_rank,pdb_id,chain,method,resolution,pdbe_coverage,partners,mutations,validation_class,target_coverage,sequence_identity,decision
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,1,1K5N,B,X-ray diffraction,1.09,1.0,"major histocompatibility complex molecule HLA-B*2709; beta-2-microglobulin, light chain; nonameric model peptide m9",,VALID_PARTIAL_OR_DOMAIN,0.8319,1.0,SELECTED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,2,3MRE,B,X-ray diffraction,1.1,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,3,2YXF,A,X-ray diffraction,1.13,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,4,8E2Z,B,X-ray diffraction,1.13,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,5,8ROP,B,X-ray diffraction,1.15,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,6,7R7W,B,X-ray diffraction,1.17,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,7,4U1M,B,X-ray diffraction,1.18,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,8,3CZF,B,X-ray diffraction,1.2,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,9,6Y26,B,X-ray diffraction,1.2,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,10,7NMC,AAA,X-ray diffraction,1.2,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,11,7NMO,AAA,X-ray diffraction,1.2,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,12,7NMT,AAA,X-ray diffraction,1.2,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,13,6MT3,C,X-ray diffraction,1.21,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,14,8EC5,B,X-ray diffraction,1.22,1.0,,,,,,NOT_NEEDED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,15,4RMT,A,X-ray diffraction,1.242,1.0,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,1,5JSB,A,X-ray diffraction,2.74,0.511,Induced myeloid leukemia cell differentiation protein Mcl-1; Mcl-1 inhibitor,,VALID_PARTIAL_OR_DOMAIN,0.4314,1.0,SELECTED
+NP_068779.1,Q07820,2KBW,2,5JSB,C,X-ray diffraction,2.74,0.511,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,3,5JSB,E,X-ray diffraction,2.74,0.511,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,4,5JSB,G,X-ray diffraction,2.74,0.511,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,5,5JSB,I,X-ray diffraction,2.74,0.511,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,6,5JSB,K,X-ray diffraction,2.74,0.511,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,7,2KBW,A,Solution NMR,,0.469,,,,,,REJECT_METHOD
+NP_068779.1,Q07820,2KBW,8,6UDV,A,X-ray diffraction,1.35,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,9,6OQD,A,X-ray diffraction,1.48,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,10,6UDT,A,X-ray diffraction,1.5,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,11,6OQB,A,X-ray diffraction,1.6,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,12,6QFQ,A,X-ray diffraction,1.6,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,13,6P3P,A,X-ray diffraction,1.61,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,14,6OQN,A,X-ray diffraction,1.7,0.449,,,,,,NOT_NEEDED
+NP_068779.1,Q07820,2KBW,15,6OQN,B,X-ray diffraction,1.7,0.449,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,1,5W60,A,X-ray diffraction,1.803,1.0,Apoptosis regulator BAX,engineered mutation,VALID_NEAR_FULL_LENGTH,0.9323,0.9832,SELECTED
+NP_620116.1,Q07812,1F16,2,4S0O,A,X-ray diffraction,1.9,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,3,4S0O,B,X-ray diffraction,1.9,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,4,6EB6,A,X-ray diffraction,2.023,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,5,5W61,A,X-ray diffraction,2.3,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,6,5W5X,A,X-ray diffraction,2.502,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,7,9IXU,A,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,8,9IXU,B,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,9,9IXU,C,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,10,9IXU,D,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,11,9IXU,E,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,12,9IXU,F,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,13,9IXU,G,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,14,9IXU,H,Electron Microscopy,3.19,1.0,,,,,,NOT_NEEDED
+NP_620116.1,Q07812,1F16,15,4S0P,A,X-ray diffraction,3.252,1.0,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,1,3G33,A,X-ray diffraction,3.0,1.0,Cell division protein kinase 4; CCND3 protein,,VALID_NEAR_FULL_LENGTH,0.9604,1.0,SELECTED
+NP_000066.1,P11802,5FWM,2,3G33,C,X-ray diffraction,3.0,1.0,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,3,5FWK,K,Electron Microscopy,3.9,1.0,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,4,5FWP,K,Electron Microscopy,7.2,1.0,,,,,,REJECT_RESOLUTION
+NP_000066.1,P11802,5FWM,5,5FWM,K,Electron Microscopy,8.0,1.0,,,,,,REJECT_RESOLUTION
+NP_000066.1,P11802,5FWM,6,5FWL,K,Electron Microscopy,9.0,1.0,,,,,,REJECT_RESOLUTION
+NP_000066.1,P11802,5FWM,7,7SJ3,A,X-ray diffraction,2.51,0.997,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,8,9CSK,B,X-ray diffraction,2.253,0.99,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,9,9CSK,D,X-ray diffraction,2.253,0.99,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,10,2W96,B,X-ray diffraction,2.3,0.99,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,11,2W9Z,B,X-ray diffraction,2.45,0.99,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,12,2W99,B,X-ray diffraction,2.8,0.99,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,13,2W9F,B,X-ray diffraction,2.85,0.99,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,14,6P8E,B,X-ray diffraction,2.3,0.987,,,,,,NOT_NEEDED
+NP_000066.1,P11802,5FWM,15,6P8G,B,X-ray diffraction,2.8,0.987,,,,,,NOT_NEEDED
+NP_000236.2,P08581,7MO7,1,7MO9,E,Electron Microscopy,4.0,1.0,Hepatocyte growth factor; Hepatocyte growth factor receptor,,VALID_PARTIAL_OR_DOMAIN,0.495,1.0,SELECTED
+NP_000236.2,P08581,7MO7,2,7MO8,B,Electron Microscopy,4.5,1.0,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,3,7MO7,B,Electron Microscopy,4.8,1.0,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,4,7MO7,E,Electron Microscopy,4.8,1.0,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,5,7MOA,E,Electron Microscopy,4.9,1.0,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,6,7MOB,C,Electron Microscopy,5.0,1.0,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,7,7MOB,D,Electron Microscopy,5.0,1.0,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,8,2UZX,B,X-ray diffraction,2.8,0.525,,,,,,NOT_NEEDED
+NP_000236.2,P08581,7MO7,9,2UZX,D,X-ray diffraction,2.8,0.525,,,,,,NOT_NEEDED
+NP_000236.2,P08581,7MO7,10,2UZY,B,X-ray diffraction,4.0,0.525,,,,,,NOT_NEEDED
+NP_000236.2,P08581,7MO7,11,2UZY,D,X-ray diffraction,4.0,0.525,,,,,,NOT_NEEDED
+NP_000236.2,P08581,7MO7,12,6GCU,A,X-ray diffraction,6.001,0.525,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,13,6GCU,D,X-ray diffraction,6.001,0.525,,,,,,REJECT_RESOLUTION
+NP_000236.2,P08581,7MO7,14,4O3T,B,X-ray diffraction,2.99,0.398,,,,,,NOT_NEEDED
+NP_000236.2,P08581,7MO7,15,4O3U,B,X-ray diffraction,3.04,0.398,,,,,,NOT_NEEDED

@@ -3,6 +3,8 @@ import time
 import os
 import csv
 
+BASE_DIR = os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding")
+
 uniprot_map = {
     "NP_005359.1_myoglobin": "P02144",
     "NP_000230.1_lysozyme_C": "P61626",
@@ -26,8 +28,8 @@ uniprot_map = {
     "NP_000362.1_transthyretin": "P02766",
 }
 
-OUTPUT_DIR = "/data4/wheeler_erc/protein_folding/reference_data/pdb_structures"
-LOG_CSV = "/data4/wheeler_erc/protein_folding/reference_data/pdb_mapping_log.csv"
+OUTPUT_DIR = BASE_DIR + "/reference_data/pdb_structures"
+LOG_CSV = BASE_DIR + "/reference_data/pdb_mapping_log.csv"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 results = []

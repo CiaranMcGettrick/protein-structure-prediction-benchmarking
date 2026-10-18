@@ -9,7 +9,7 @@ from pathlib import Path
 from Bio.PDB import MMCIFParser, PDBIO, PDBParser, Select
 
 
-BASE = Path("/data4/wheeler_erc/protein_folding")
+BASE = Path(os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding"))
 
 MANIFEST = BASE / "reference_data/frozen_experimental_reference_manifest_40.csv"
 OMEGAFOLD_DIR = BASE / "results/all60_omegafold"
@@ -291,7 +291,7 @@ def main():
                 capture_output=True,
                 text=True,
                 check=False,
-                env=dict(os.environ, LD_PRELOAD="/opt/ohpc/pub/apps/gcc/10.3.1/lib64/libstdc++.so.6"),
+                env=dict(os.environ, LD_PRELOAD=os.environ.get("USALIGN_LD_PRELOAD", "/opt/ohpc/pub/apps/gcc/10.3.1/lib64/libstdc++.so.6")),
             )
 
             raw_output = (

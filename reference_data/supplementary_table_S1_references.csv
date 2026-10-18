@@ -1,0 +1,41 @@
+protein,refseq_id,category,target_length,pdb_id,chain,method,resolution_angstrom,target_residues,target_coverage_pct,reference_class,included_in_accuracy,engineered_mutations,other_chains_in_entry,notes
+Carbonic anhydrase 2,NP_000058.1,Characterised benchmark,260,3K34,A,X-Ray Diffraction,0.90,3-260,99.2,Valid near full length,YES,,,
+CDK4,NP_000066.1,Cancer-associated,303,3G33,A,X-Ray Diffraction,3.00,5-295,96.0,Valid near full length,YES,,CCND3 protein,"Initial structure 5FWM did not meet the reference criteria (cryo-EM at 8 A, bound to the HSP90-CDC37 chaperone)."
+ESR1,NP_000116.2,Cancer-associated,595,2OCF,A,X-Ray Diffraction,2.95,305-548,39.2,Valid partial or domain,YES,Y537S,FIBRONECTIN,
+Insulin,NP_000198.1,Characterised benchmark,110,6TC2,A,X-Ray Diffraction,1.36,90-110,19.1,Short processed fragment,NO,,,Reference is too short and represents only a processed mature-product chain.
+Lysozyme C,NP_000230.1,Characterised benchmark,148,2NWD,X,X-Ray Diffraction,1.04,19-148,87.8,Valid partial or domain,YES,,,
+MET,NP_000236.2,Cancer-associated,1390,7MO9,E,Electron Microscopy,4.00,26-738,49.5,Valid partial or domain,YES,,Hepatocyte growth factor,Initial structure 7MO7 did not meet the reference criteria (cryo-EM at 4.8 A).
+PTEN,NP_000305.3,Cancer-associated,403,7JUL,A,X-Ray Diffraction,2.53,7-351,77.9,Valid partial or domain,YES,,,
+RB1,NP_000312.2,Cancer-associated,928,4ELJ,A,X-Ray Diffraction,2.70,53-771,63.5,Valid partial or domain,YES,,,
+Triosephosphate isomerase,NP_000356.1,Characterised benchmark,249,9FFC,A,X-Ray Diffraction,1.25,4-249,98.8,Valid near full length,YES,,,
+Transthyretin,NP_000362.1,Characterised benchmark,147,8C86,B,X-Ray Diffraction,1.10,30-145,78.9,Valid partial or domain,YES,,,
+Superoxide dismutase 1,NP_000445.1,Characterised benchmark,154,8CCX,A,X-Ray Diffraction,1.67,2-154,99.4,Valid near full length,YES,,,
+Albumin,NP_000468.1,Characterised benchmark,609,8RCO,A,X-Ray Diffraction,1.90,27-608,95.6,Valid near full length,YES,,,
+Growth hormone,NP_000506.2,Characterised benchmark,217,1HWG,A,X-Ray Diffraction,2.50,27-216,84.8,Valid partial or domain,YES,,GROWTH HORMONE BINDING PROTEIN,
+Hemoglobin beta,NP_000509.1,Characterised benchmark,147,1DXT,B,X-Ray Diffraction,1.70,1-147,100.0,Valid near full length,YES,,HEMOGLOBIN (DEOXY) (ALPHA CHAIN),
+P53,NP_000537.3,Characterised benchmark,393,9R2Q,K,Electron Microscopy,3.20,92-291,50.9,Valid partial or domain,YES,,HISTONE H3.1; HISTONE H4; HISTONE H2A TYPE 1-B/E; HISTONE H2B TYPE 1-J; DNA-FOR; DNA-REV,
+VHL,NP_000542.1,Cancer-associated,213,8BB3,L,X-Ray Diffraction,1.80,57-209,71.8,Valid partial or domain,YES,,Elongin-B; Elongin-C; WD repeat-containing protein 5,
+Hemoglobin alpha,NP_000549.1,Characterised benchmark,142,1BAB,A,X-Ray Diffraction,1.50,1-142,100.0,Valid near full length,YES,,HEMOGLOBIN THIONVILLE (DEOXY) (BETA CHAIN),
+Interleukin 8,NP_000575.1,Characterised benchmark,99,6N2U,A,X-Ray Diffraction,1.25,30-98,69.7,Valid partial or domain,YES,,,
+BCL2,NP_000624.2,Cancer-associated,239,5JSN,A,X-Ray Diffraction,2.10,7-207,61.5,Valid partial or domain,YES,,BCL2 INHIBITOR,
+CDK6,NP_001138778.1,Cancer-associated,326,1BLX,A,X-Ray Diffraction,1.90,5-309,93.6,Valid near full length,YES,,P19INK4D,
+AKT1,NP_001369359.1,Cancer-associated,480,3O96,A,X-Ray Diffraction,2.70,2-429,76.5,Valid partial or domain,YES,,,
+NRAS,NP_002515.1,Cancer-associated,189,8TBI,B,X-Ray Diffraction,1.59,1-169,89.4,Valid partial or domain,YES,,Peptidyl-prolyl cis-trans isomerase A,
+Ribonuclease pancreatic,NP_002924.1,Characterised benchmark,156,2E0J,A,X-Ray Diffraction,1.60,29-156,82.1,Valid partial or domain,YES,R59L; R60L,,
+Thioredoxin,NP_003320.2,Characterised benchmark,105,4OO4,A,X-Ray Diffraction,0.97,1-105,100.0,Valid near full length,YES,Q63A; C69S; C73S,,
+Beta 2 microglobulin,NP_004039.1,Characterised benchmark,119,1K5N,B,X-Ray Diffraction,1.09,21-119,83.2,Valid partial or domain,YES,,major histocompatibility complex molecule HLA-B*2709; nonameric model peptide m9,Initial structure 2XKS did not meet the reference criteria (NMR structure).
+BRAF,NP_004324.2,Cancer-associated,766,8VYS,A,Electron Microscopy,3.06,235-738,40.6,Valid partial or domain,YES,V600E,14-3-3 protein zeta/delta,
+ERBB2 (HER2),NP_004439.2,Cancer-associated,1255,6BGT,C,X-Ray Diffraction,2.70,23-629,46.9,Valid partial or domain,YES,,Herceptin light chain mutant; Herceptin heavy chain Fab fragment mutant,
+KRAS,NP_004976.2,Cancer-associated,188,7VVB,A,X-Ray Diffraction,1.70,1-164,87.2,Valid partial or domain,YES,,TARGET OF RAPAMYCIN COMPLEX 2 SUBUNIT MAPKAP1,
+EGFR,NP_005219.2,Cancer-associated,1210,7SYD,A,Electron Microscopy,3.10,25-638,50.7,Valid partial or domain,YES,,EPIDERMAL GROWTH FACTOR,
+HRAS,NP_005334.1,Cancer-associated,189,6Q21,A,X-Ray Diffraction,1.95,1-171,90.5,Valid near full length,YES,,,
+Myoglobin,NP_005359.1,Characterised benchmark,154,3RGK,A,X-Ray Diffraction,1.65,2-150,96.8,Valid near full length,YES,K46R; C111A,,
+Lactate dehydrogenase A,NP_005557.1,Characterised benchmark,332,5W8J,A,X-Ray Diffraction,1.55,2-332,99.1,Valid near full length,YES,,,
+IDH1,NP_005887.2,Cancer-associated,414,6BKX,C,X-Ray Diffraction,1.65,3-414,99.5,Valid near full length,YES,,,
+PIK3CA,NP_006209.2,Cancer-associated,1068,4L23,A,X-Ray Diffraction,2.50,8-1059,94.9,Valid near full length,YES,,Phosphatidylinositol 3-kinase regulatory subunit alpha,
+Calmodulin 1,NP_008819.1,Characterised benchmark,149,1CLL,A,X-Ray Diffraction,1.70,5-148,96.6,Valid near full length,YES,,,Initial structure 9MXD is calmodulin bound to a myosin light-chain kinase peptide. Calcium-free calmodulin (1CFD) is compared separately.
+Cytochrome c,NP_061820.1,Characterised benchmark,105,5TY3,A,X-Ray Diffraction,1.25,2-105,99.0,Valid near full length,YES,,,
+Polyubiquitin C,NP_066289.3,Characterised benchmark,685,8Q7R,U,Electron Microscopy,3.71,1-75,10.9,Short repeat fragment,NO,,CULLIN-2; PROTEIN FEM-1 HOMOLOG C; NUCLEOTIDE EXCHANGE FACTOR SIL1; UBIQUITIN-CONJUGATING ENZYME E2 R2; ELONGIN-C; ELONGIN-B; E3 UBIQUITIN-PROTEIN LIGASE RBX1,Only one short ubiquitin repeat is experimentally represented.
+MCL1,NP_068779.1,Cancer-associated,350,5JSB,A,X-Ray Diffraction,2.74,172-322,43.1,Valid partial or domain,YES,,Mcl-1 inhibitor,Initial structure 2KBW did not meet the reference criteria (NMR structure).
+BCL2L1 BclXL,NP_612815.1,Cancer-associated,233,8FY0,D,X-Ray Diffraction,2.94,1-196,61.8,Valid partial or domain,YES,,VON HIPPEL-LINDAU DISEASE TUMOR SUPPRESSOR; ELONGIN-B; ELONGIN-C,
+BAX,NP_620116.1,Cancer-associated,192,5W60,A,X-Ray Diffraction,1.80,11-189,93.2,Valid near full length,YES,C62S; C126S; P168G,,Initial structure 1F16 did not meet the reference criteria (NMR structure).

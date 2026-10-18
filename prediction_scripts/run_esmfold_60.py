@@ -7,8 +7,10 @@ import psutil
 import numpy as np
 from Bio import SeqIO
 
-fasta_file = "/data4/wheeler_erc/protein_folding/reference_data/benchmark_all_60.faa"
-out_dir = "/data4/wheeler_erc/protein_folding/results/all60_esmfold"
+BASE_DIR = os.environ.get("PROTEIN_FOLDING_BASE", "/data4/wheeler_erc/protein_folding")
+
+fasta_file = BASE_DIR + "/reference_data/benchmark_all_60.faa"
+out_dir = BASE_DIR + "/results/all60_esmfold"
 csv_file = out_dir + "/all60_esmfold_stats.csv"
 os.makedirs(out_dir, exist_ok=True)
 
