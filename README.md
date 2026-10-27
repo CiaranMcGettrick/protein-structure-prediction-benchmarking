@@ -54,7 +54,7 @@ To measure structural accuracy, I needed experimental structures corresponding t
 
 I retrieved the top-ranked structure for each protein from the PDBe Best Structures service and then checked its sequence against the intended protein. A chain was accepted if it had at least 95% sequence identity to the target and at least 95% of the chain aligned to it. This was important because some structures contained the wrong protein chain (haemoglobin beta, p53, KRAS and BCL-xL had to be corrected), while others represented only part of the full-length protein.
 
-References covering at least 90% of the target sequence were classed as near-full-length, and those covering 20–90% as partial or domain references. Insulin and polyubiquitin-C were excluded from the accuracy comparisons because their only structures covered less than 20% of the sequence. Both were kept in the resource measurements.
+References covering at least 90% of the target sequence were classed as near-full-length, and those covering 20–89% as partial or domain references. Insulin and polyubiquitin-C were excluded from the accuracy comparisons because their only structures covered less than 20% of the sequence. Both were kept in the resource measurements.
 
 ### Reference criteria
 
