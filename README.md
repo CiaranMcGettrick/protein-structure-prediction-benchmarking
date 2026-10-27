@@ -93,6 +93,40 @@ The comparison scripts are in `structural_accuracy`. The final TM-scores for all
 
 The statistics and figures were done in GraphPad Prism 11.1.0, using the table in `results/statistics/frozen40_stats_final.xlsx`. TM-scores were compared between tools with Friedman tests and Dunn's multiple comparisons. The difference between TM-score and pTM was compared with a two-way repeated-measures ANOVA, followed by Tukey's and Šídák's multiple comparisons.
 
+## How to reproduce the analysis
+
+These are the steps in the order I ran them. Folders with their own README.md have more detail on each script.
+
+1. **Make the Boltz-2 inputs.** `input_preparation/create_boltz_inputs.py` reads `reference_data/benchmark_all_60.faa` and writes one YAML input file per protein.
+
+2. **Run the predictions.** Submit the three SLURM scripts in `prediction_scripts`:
+   - `sbatch submit_esmfold_60.sh` (runs `run_esmfold_60.py`)
+   - `sbatch submit_omegafold_60.sh` (runs `run_omegafold_60.py`)
+   - `sbatch submit_boltz2_cpu_60.sh` (runs `run_boltz2_cpu_60.py`)
+
+   Each one predicts all 60 proteins and records runtime, CPU time and memory. AlphaFold3 was run separately by Gregory Wheeler.
+
+3. **Get and check the reference structures** (`reference_validation`):
+   1. `fetch_true_structures.py` downloads the top-ranked PDBe structure for each protein
+   2. `validate_reference_sequences_40.py` checks each chain against the target sequence (95% identity and coverage)
+   3. `scan_problem_reference_chains.py` finds the right chain in multi-chain entries where the first choice was wrong
+   4. `replace_references.py` swaps out references that fail the method, resolution or binding-state criteria
+   5. `annotate_reference_metadata.py` adds the method, resolution, mutations and bound partners (Supplementary Table S1)
+   6. `build_frozen_manifest_40.py` writes the final list of references, `reference_data/final_reference_manifest_40.csv`
+
+4. **Score the predictions against the references** with the scripts in `structural_accuracy`: `run_esmfold_frozen40_usalign.py`, `run_omegafold_frozen40_usalign.py` and `run_boltz2_frozen40_usalign.py`. These trim each model and reference to the same residues and run US-align.
+
+5. **Combine the results** (`results_analysis`):
+   1. `build_esmfold_boltz2_master60.py` builds the main results table
+   2. `add_boltz2_accuracy_to_master60.py` adds the Boltz-2 TM-scores
+   3. `create_esmfold_boltz2_workbook.py` writes the workbook used for the statistics
+
+6. **Calmodulin** (optional): the comparison against calcium-bound and calcium-free calmodulin is in `calmodulin_analysis`.
+
+7. **Fusion proteins:** the pairwise comparisons and the scores used in the paper are in `fusion_analysis` (see the Fusion proteins section above).
+
+8. **Statistics and figures** were made in GraphPad Prism from `results/statistics/frozen40_stats_final.xlsx`.
+
 ## Running the scripts
 
 Most of the scripts were run on Lugh using Python 3.11.7 and the `Anaconda3/2024.02-1` module, with Biopython 1.84. ESMFold needed a modified OpenFold install (C++17 flag in `setup.py`), and DeepSpeed was removed from its environment because it caused Triton errors on the cluster.
