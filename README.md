@@ -120,6 +120,7 @@ These are the steps in the order I ran them. Folders with their own README.md ha
    1. `build_esmfold_boltz2_master60.py` builds the main results table
    2. `add_boltz2_accuracy_to_master60.py` adds the Boltz-2 TM-scores
    3. `create_esmfold_boltz2_workbook.py` writes the workbook used for the statistics
+   4. The final tables with all four tools are `results/final_accuracy_38.csv` and `results/statistics/frozen40_stats_final.xlsx`.
 
 6. Calmodulin (optional): the comparison against calcium-bound and calcium-free calmodulin is in `calmodulin_analysis`.
 
