@@ -12,7 +12,7 @@ The full project uses 60 human protein sequences, divided into three groups:
 - 20 cancer-associated proteins
 - 20 cancer-derived fusion proteins
 
-The accuracy and confidence analyses in this repository cover the 40 non-fusion proteins. The fusion-protein analysis will be added later.
+The accuracy and confidence analyses cover 38 of the 40 non-fusion proteins. Insulin and polyubiquitin-C were left out because their available experimental structures cover less than 20% of the sequence, but they are included in the resource and inter-tool comparisons.  The fusion-protein analysis was carried out with Gregory Wheeler and is in 'fusion_analysis'
 
 All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file the prediction scripts read. The 40 non-fusion proteins are also in `reference_data/benchmark_nonfusion_40.faa`. The predicted structures from ESMFold, OmegaFold and Boltz-2 for all 60 proteins are in `predicted_structures`.
 
