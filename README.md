@@ -34,15 +34,15 @@ All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file
 
 I ran ESMFold, OmegaFold and Boltz-2 on CPU on the Lugh HPC system, using the SLURM scripts in `prediction_scripts`. Each protein was predicted on its own as a single chain.
 
-- **ESMFold:** fair-esm 2.0.0, model `esmfold_v1`, chunk size 64. 32 CPU cores and 160 GB RAM.
-- **OmegaFold:** installed from the GitHub repository (commit 313c873, December 2022), default settings. 16 CPU cores and 128 GB RAM.
-- **Boltz-2:** version 2.2.1, using the ColabFold MSA server, 16 preprocessing threads and a random seed of 42. 16 CPU cores and 96 GB RAM.
-- **AlphaFold3:** run by Gregory Wheeler on a GPU (NVIDIA A100), random seed 42. Version and template settings: to be added.
+- ESMFold: fair-esm 2.0.0, model `esmfold_v1`, chunk size 64. 32 CPU cores and 160 GB RAM.
+- OmegaFold: installed from the GitHub repository (commit 313c873, December 2022), default settings. 16 CPU cores and 128 GB RAM.
+- Boltz-2: version 2.2.1, using the ColabFold MSA server, 16 preprocessing threads and a random seed of 42. 16 CPU cores and 96 GB RAM.
+- AlphaFold3: run by Gregory Wheeler on a GPU (NVIDIA A100), random seed 42. Version and template settings: to be added.
 
 The resource measurements include runtime, CPU time and memory usage. There are some differences in how these were collected:
 
-- **ESMFold:** Inference time and CPU time were recorded in Python using `time` and `psutil`. The RAM value is a measurement taken after prediction, rather than peak memory usage.
-- **OmegaFold and Boltz-2:** GNU `time -v` was used to record CPU time and maximum resident memory.
+- ESMFold: Inference time and CPU time were recorded in Python using `time` and `psutil`. The RAM value is a measurement taken after prediction, rather than peak memory usage.
+- OmegaFold and Boltz-2: GNU `time -v` was used to record CPU time and maximum resident memory.
 
 ESMFold also had 32 cores while the other two had 16, so CPU time is a fairer comparison than wall-clock time. AlphaFold3 ran on different hardware and isn't included in the resource comparison.
 
