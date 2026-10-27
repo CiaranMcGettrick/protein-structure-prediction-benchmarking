@@ -14,7 +14,7 @@ The full project uses 60 human protein sequences, divided into three groups:
 
 The accuracy and confidence analyses cover 38 of the 40 non-fusion proteins. Insulin and polyubiquitin-C were left out because their available experimental structures cover less than 20% of the sequence, but they are included in the resource and inter-tool comparisons.  The fusion-protein analysis was carried out with Gregory Wheeler and is in 'fusion_analysis'
 
-All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file the prediction scripts read. The 40 non-fusion proteins are also in `reference_data/benchmark_nonfusion_40.faa`. The predicted structures from ESMFold, OmegaFold and Boltz-2 for all 60 proteins are in `predicted_structures`.
+All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file the prediction scripts read. The 40 non-fusion proteins are also in `reference_data/benchmark_nonfusion_40.faa`. The predicted structures from all four tools for all 60 proteins are in `predicted_structures`.
 
 ## Repository contents
 
@@ -22,7 +22,7 @@ All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file
 | --- | --- |
 | `input_preparation` | Script for generating Boltz-2 YAML inputs |
 | `prediction_scripts` | Python prediction scripts and SLURM submission scripts |
-| `predicted_structures` | ESMFold, OmegaFold and Boltz-2 models for all 60 proteins |
+| `predicted_structures` | ESMFold, OmegaFold, Boltz-2 and AlphaFold3 models for all 60 proteins |
 | `reference_data` | Protein FASTA file, experimental structures, reference manifests and Supplementary Table S1 |
 | `reference_validation` | Scripts used to retrieve, validate and replace experimental references |
 | `structural_accuracy` | US-align scripts for comparing predicted and experimental structures |
@@ -104,7 +104,7 @@ These are the steps in the order I ran them. Folders with their own README.md ha
    - `sbatch submit_omegafold_60.sh` (runs `run_omegafold_60.py`)
    - `sbatch submit_boltz2_cpu_60.sh` (runs `run_boltz2_cpu_60.py`)
 
-   Each one predicts all 60 proteins and records runtime, CPU time and memory. AlphaFold3 was run separately by Gregory Wheeler.
+   Each one predicts all 60 proteins and records runtime, CPU time and memory. AlphaFold3 was run by Gregory Wheeler in two stages (`slurm_AF3_stage1.sh` for the MSA search on CPU, `slurm_AF3_stage2.sh` for inference on GPU), using JSON inputs made with `input_preparation/faa2afj.py`.
 
 3. Get and check the reference structures (`reference_validation`):
    1. `fetch_true_structures.py` downloads the top-ranked PDBe structure for each protein
@@ -114,7 +114,7 @@ These are the steps in the order I ran them. Folders with their own README.md ha
    5. `annotate_reference_metadata.py` adds the method, resolution, mutations and bound partners (Supplementary Table S1)
    6. `build_frozen_manifest_40.py` writes the final list of references, `reference_data/final_reference_manifest_40.csv`
 
-4. Score the predictions against the references with the scripts in `structural_accuracy`: `run_esmfold_frozen40_usalign.py`, `run_omegafold_frozen40_usalign.py` and `run_boltz2_frozen40_usalign.py`. These trim each model and reference to the same residues and run US-align.
+4. Score the predictions against the references with the scripts in `structural_accuracy`: `run_esmfold_frozen40_usalign.py`, `run_omegafold_frozen40_usalign.py`, `run_boltz2_frozen40_usalign.py` and `run_alphafold3_frozen40_usalign.py` . These trim each model and reference to the same residues and run US-align.
 
 5. Combine the results (`results_analysis`):
    1. `build_esmfold_boltz2_master60.py` builds the main results table
