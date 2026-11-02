@@ -1,5 +1,5 @@
 protein_id,uniprot_id,old_reference,pdbe_rank,pdb_id,chain,method,resolution,pdbe_coverage,partners,mutations,validation_class,target_coverage,sequence_identity,decision
-NP_004039.1_beta_2_microglobulin,P61769,2XKS,1,1K5N,B,X-ray diffraction,1.09,1.0,"major histocompatibility complex molecule HLA-B*2709; beta-2-microglobulin, light chain; nonameric model peptide m9",,VALID_PARTIAL_OR_DOMAIN,0.8319,1.0,SELECTED
+NP_004039.1_beta_2_microglobulin,P61769,2XKS,1,1K5N,B,X-ray diffraction,1.09,1.0,"major histocompatibility complex molecul, the beta-2-microglobulin, light chain; nonameric model peptide m9",,VALID_PARTIAL_OR_DOMAIN,0.8319,1.0,SELECTED
 NP_004039.1_beta_2_microglobulin,P61769,2XKS,2,3MRE,B,X-ray diffraction,1.1,1.0,,,,,,NOT_NEEDED
 NP_004039.1_beta_2_microglobulin,P61769,2XKS,3,2YXF,A,X-ray diffraction,1.13,1.0,,,,,,NOT_NEEDED
 NP_004039.1_beta_2_microglobulin,P61769,2XKS,4,8E2Z,B,X-ray diffraction,1.13,1.0,,,,,,NOT_NEEDED
