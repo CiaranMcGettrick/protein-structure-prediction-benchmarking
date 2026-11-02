@@ -1,6 +1,6 @@
 # Protein Structure Prediction Benchmarking
 
-This repository contains the scripts and results from my protein structure prediction benchmarking project at the University of Galway, for the paper *Benchmarking of protein-folding models on known vs. chimeric proteins* (Mc Gettrick and Wheeler, in preparation).
+This repository contains the scripts and results from my protein structure prediction benchmarking project at the University of Galway, for the paper Benchmarking of protein-folding models on known vs. chimeric proteins (Mc Gettrick and Wheeler, in preparation).
 
 The project compares ESMFold, OmegaFold, Boltz-2 and AlphaFold3, with a focus on structural accuracy, prediction confidence and computational resource usage. I ran ESMFold, OmegaFold and Boltz-2, collected their results and compared the predicted structures against experimental references. AlphaFold3 was run by Gregory Wheeler.
 
