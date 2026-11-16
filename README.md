@@ -29,6 +29,7 @@ All 60 sequences are in `reference_data/benchmark_all_60.faa`, which is the file
 | `results_analysis` | Scripts used to combine and organise results |
 | `results` | Accuracy, confidence and resource results, and the table used for the statistics |
 | `calmodulin_analysis` | Comparisons against calcium-free and calcium-bound calmodulin |
+| `supplementary` | Supplementary Tables S1–S4 (`Supplementary_Tables.xlsx`) |
 
 ## Structure prediction and resource measurements
 
